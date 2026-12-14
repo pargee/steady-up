@@ -1,0 +1,1427 @@
+{
+  "seedVersion": 9,
+  "notes": "Preloaded exercise library + fixed weekly template for the Workout Tracker app. Loaded on first launch. Tempo = [eccentric, bottomPause, concentric, topPause] in seconds (these are LOADED holds, under tension). loadType drives what progression adds. repLow/repHigh define the double-progression range. Vest is deferred: exercises use dumbbell/band loading now. v2: Mon/Thu arm supersets raised 2 -> 3 sets so arms hit hypertrophy volume from the core four days alone, without depending on the skippable Wednesday. v3: guided-session timings. repResetSec is an UNLOADED beat between reps (distinct from a tempo hold, which is under tension) - 0 where continuous tension is the point, 2-3 where the movement genuinely re-sets. sideSwitchSec is the unilateral left->right gap. setupSec is the transition INTO the exercise. restSec is the rest after a set, or after a full superset round. v4: rest periods pulled in (compounds 90->75, secondary 75->60, isolation 45->40). Held at 75s on the big compounds deliberately: shorter rest costs reps on later sets, and that lost volume is what drives growth. Jump-rope's 15s is the HIIT interval, not a rest setting. v5: antagonist supersets on the upper days (bench+row, incline+face-pull, OHP+pulldown, push-up+row) and calf+core on the lower days. Cuts session length without cutting a single set: paired muscles recover while the other works. Lower-body compounds stay straight - squats and RDLs share systemic fatigue and pairing them would cost reps. v6: lateral raise capped at 12-20 reps (was 12-25) - the standard range for the movement, and what PROGRAM.md already specified. At the 4/0/2 cadence a 25-rep set ran nearly 3 minutes continuous, which is a conditioning event for the delts rather than a hypertrophy set. Tempo deliberately unchanged: with dumbbells capped at 50 lb, the slow eccentric IS the stimulus on isolation work - there's no load left to add. v7: alternatives per exercise, so a missing bit of kit doesn't cost you the session. PROGRAM.md already named these fallbacks; they're now data the app can act on. Adds Chest-Supported Rear-Delt Raise (the face-pull fallback), which the library was missing. v8: per-exercise START POSITION and motion words. The engine used to begin every rep with the eccentric, which is right for a bench press (start locked out, go down) and WRONG for a curl (start with the arm extended - the first move is up). It was teaching reps backwards. And 'DOWN'/'UP' are wrong for a lat pulldown, where the concentric goes down: each exercise now names its own lift and lower ('PULL'/'RELEASE', 'PRESS'/'LOWER', 'CURL'/'LOWER'). startCue says where to be before the count-in ends.",
+  "defaults": {
+    "tempo": [
+      4,
+      0,
+      2,
+      0
+    ],
+    "weightIncrementPerHandLb": 5,
+    "restSecondsCompound": 75,
+    "restSecondsIsolation": 40,
+    "countInSeconds": 3,
+    "supersetSwapSeconds": 20,
+    "getReadyWarningSeconds": 10
+  },
+  "exercises": [
+    {
+      "id": "db-bench-press",
+      "name": "Flat DB Bench Press",
+      "muscleGroup": "chest",
+      "loadType": "dumbbell",
+      "isUnilateral": false,
+      "isIsolation": false,
+      "repLow": 8,
+      "repHigh": 12,
+      "tempo": [
+        4,
+        0,
+        2,
+        0
+      ],
+      "formCues": [
+        "Control the 4s descent",
+        "Elbows ~45°, not flared"
+      ],
+      "demoQuery": "dumbbell bench press form",
+      "repResetSec": 1,
+      "setupSec": 60,
+      "restSec": 75,
+      "startPosition": "top",
+      "concentricWord": "PRESS",
+      "eccentricWord": "LOWER",
+      "startCue": "Lying down, dumbbells pressed up over your chest"
+    },
+    {
+      "id": "one-arm-db-row",
+      "name": "One-Arm DB Row",
+      "muscleGroup": "back",
+      "loadType": "dumbbell",
+      "isUnilateral": true,
+      "isIsolation": false,
+      "repLow": 8,
+      "repHigh": 12,
+      "tempo": [
+        4,
+        0,
+        2,
+        0
+      ],
+      "formCues": [
+        "Hand & knee on bench",
+        "Pull to hip, squeeze"
+      ],
+      "demoQuery": "one arm dumbbell row form",
+      "repResetSec": 1,
+      "sideSwitchSec": 10,
+      "setupSec": 45,
+      "restSec": 60,
+      "startPosition": "bottom",
+      "concentricWord": "ROW",
+      "eccentricWord": "LOWER",
+      "startCue": "Hand & knee on the bench, arm hanging straight down"
+    },
+    {
+      "id": "db-incline-press",
+      "name": "DB Incline Press",
+      "muscleGroup": "chest_upper",
+      "loadType": "dumbbell",
+      "isUnilateral": false,
+      "isIsolation": false,
+      "repLow": 8,
+      "repHigh": 12,
+      "tempo": [
+        4,
+        0,
+        2,
+        0
+      ],
+      "formCues": [
+        "Bench ~30°",
+        "Full stretch at bottom"
+      ],
+      "demoQuery": "incline dumbbell press form",
+      "repResetSec": 1,
+      "setupSec": 60,
+      "restSec": 75,
+      "startPosition": "top",
+      "concentricWord": "PRESS",
+      "eccentricWord": "LOWER",
+      "startCue": "On the incline, dumbbells pressed up"
+    },
+    {
+      "id": "band-face-pull",
+      "name": "Band Face Pull",
+      "muscleGroup": "rear_delts",
+      "loadType": "band",
+      "isUnilateral": false,
+      "isIsolation": true,
+      "repLow": 12,
+      "repHigh": 20,
+      "tempo": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "formCues": [
+        "Anchor at eye height",
+        "Pull to forehead, elbows high"
+      ],
+      "demoQuery": "band face pull form",
+      "repResetSec": 0,
+      "setupSec": 45,
+      "restSec": 40,
+      "alternatives": [
+        "db-rear-delt-raise"
+      ],
+      "startPosition": "bottom",
+      "concentricWord": "PULL",
+      "eccentricWord": "RELEASE",
+      "startCue": "Arms extended toward the anchor, band taut"
+    },
+    {
+      "id": "db-rear-delt-raise",
+      "name": "Chest-Supported Rear-Delt Raise",
+      "muscleGroup": "rear_delts",
+      "loadType": "dumbbell",
+      "isUnilateral": false,
+      "isIsolation": true,
+      "repLow": 12,
+      "repHigh": 20,
+      "tempo": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "formCues": [
+        "Chest on the incline bench",
+        "Lead with the elbows, squeeze the rear delts"
+      ],
+      "demoQuery": "chest supported rear delt raise dumbbell",
+      "repResetSec": 0,
+      "setupSec": 45,
+      "restSec": 40,
+      "alternatives": [
+        "band-face-pull"
+      ],
+      "startPosition": "bottom",
+      "concentricWord": "RAISE",
+      "eccentricWord": "LOWER",
+      "startCue": "Chest on the pad, arms hanging straight down"
+    },
+    {
+      "id": "db-lateral-raise",
+      "name": "DB Lateral Raise",
+      "muscleGroup": "side_delts",
+      "loadType": "dumbbell",
+      "isUnilateral": false,
+      "isIsolation": true,
+      "repLow": 12,
+      "repHigh": 20,
+      "tempo": [
+        4,
+        0,
+        2,
+        0
+      ],
+      "formCues": [
+        "Lead with elbows",
+        "No swinging — slow"
+      ],
+      "demoQuery": "dumbbell lateral raise form",
+      "repResetSec": 0,
+      "setupSec": 30,
+      "restSec": 40,
+      "startPosition": "bottom",
+      "concentricWord": "RAISE",
+      "eccentricWord": "LOWER",
+      "startCue": "Standing tall, dumbbells at your sides"
+    },
+    {
+      "id": "db-biceps-curl",
+      "name": "DB Biceps Curl",
+      "muscleGroup": "biceps",
+      "loadType": "dumbbell",
+      "isUnilateral": true,
+      "isIsolation": true,
+      "repLow": 10,
+      "repHigh": 15,
+      "tempo": [
+        4,
+        0,
+        2,
+        0
+      ],
+      "formCues": [
+        "No elbow drift",
+        "Full stretch at bottom"
+      ],
+      "demoQuery": "dumbbell biceps curl form",
+      "repResetSec": 1,
+      "sideSwitchSec": 6,
+      "setupSec": 30,
+      "restSec": 40,
+      "startPosition": "bottom",
+      "concentricWord": "CURL",
+      "eccentricWord": "LOWER",
+      "startCue": "Standing tall, arm straight, dumbbell at your side"
+    },
+    {
+      "id": "db-overhead-triceps-ext",
+      "name": "Overhead DB Triceps Extension",
+      "muscleGroup": "triceps",
+      "loadType": "dumbbell",
+      "isUnilateral": false,
+      "isIsolation": true,
+      "repLow": 10,
+      "repHigh": 15,
+      "tempo": [
+        4,
+        0,
+        2,
+        0
+      ],
+      "formCues": [
+        "Elbows in",
+        "Deep stretch behind head"
+      ],
+      "demoQuery": "overhead dumbbell triceps extension form",
+      "repResetSec": 1,
+      "setupSec": 30,
+      "restSec": 40,
+      "startPosition": "top",
+      "concentricWord": "EXTEND",
+      "eccentricWord": "LOWER",
+      "startCue": "Dumbbell pressed overhead, arms straight"
+    },
+    {
+      "id": "goblet-squat",
+      "name": "Goblet Squat",
+      "muscleGroup": "quads",
+      "loadType": "dumbbell",
+      "isUnilateral": false,
+      "isIsolation": false,
+      "repLow": 8,
+      "repHigh": 15,
+      "tempo": [
+        4,
+        0,
+        2,
+        0
+      ],
+      "formCues": [
+        "DB at chest",
+        "Sit between hips, upright torso"
+      ],
+      "demoQuery": "goblet squat form",
+      "repResetSec": 2,
+      "setupSec": 60,
+      "restSec": 75,
+      "startPosition": "top",
+      "concentricWord": "STAND",
+      "eccentricWord": "LOWER",
+      "startCue": "Standing tall, dumbbell at your chest"
+    },
+    {
+      "id": "bulgarian-split-squat",
+      "name": "Bulgarian Split Squat",
+      "muscleGroup": "quads",
+      "loadType": "dumbbell",
+      "isUnilateral": true,
+      "isIsolation": false,
+      "repLow": 8,
+      "repHigh": 12,
+      "tempo": [
+        4,
+        1,
+        2,
+        0
+      ],
+      "formCues": [
+        "Rear foot on bench",
+        "1s pause in the stretch"
+      ],
+      "demoQuery": "bulgarian split squat dumbbell form",
+      "repResetSec": 2,
+      "sideSwitchSec": 12,
+      "setupSec": 75,
+      "restSec": 75,
+      "alternatives": [
+        "db-step-up"
+      ],
+      "startPosition": "top",
+      "concentricWord": "STAND",
+      "eccentricWord": "LOWER",
+      "startCue": "Rear foot on the bench, standing tall on the front leg"
+    },
+    {
+      "id": "db-rdl",
+      "name": "DB Romanian Deadlift",
+      "muscleGroup": "hamstrings",
+      "loadType": "dumbbell",
+      "isUnilateral": false,
+      "isIsolation": false,
+      "repLow": 8,
+      "repHigh": 15,
+      "tempo": [
+        4,
+        1,
+        2,
+        0
+      ],
+      "formCues": [
+        "Hinge, soft knees",
+        "Feel hamstring stretch, pause 1s"
+      ],
+      "demoQuery": "dumbbell romanian deadlift form",
+      "repResetSec": 2,
+      "setupSec": 60,
+      "restSec": 75,
+      "startPosition": "top",
+      "concentricWord": "STAND",
+      "eccentricWord": "LOWER",
+      "startCue": "Standing tall, dumbbells at your thighs"
+    },
+    {
+      "id": "reverse-lunge",
+      "name": "Reverse Lunge",
+      "muscleGroup": "quads",
+      "loadType": "dumbbell",
+      "isUnilateral": true,
+      "isIsolation": false,
+      "repLow": 10,
+      "repHigh": 12,
+      "tempo": [
+        3,
+        0,
+        1,
+        0
+      ],
+      "formCues": [
+        "Step back, control",
+        "Torso tall"
+      ],
+      "demoQuery": "dumbbell reverse lunge form",
+      "repResetSec": 2,
+      "sideSwitchSec": 8,
+      "setupSec": 45,
+      "restSec": 60,
+      "startPosition": "top",
+      "concentricWord": "STAND",
+      "eccentricWord": "STEP BACK",
+      "startCue": "Standing tall, dumbbells at your sides"
+    },
+    {
+      "id": "single-leg-calf-raise",
+      "name": "Single-Leg Calf Raise",
+      "muscleGroup": "calves",
+      "loadType": "dumbbell",
+      "isUnilateral": true,
+      "isIsolation": true,
+      "repLow": 12,
+      "repHigh": 20,
+      "tempo": [
+        3,
+        0,
+        1,
+        1
+      ],
+      "formCues": [
+        "Full stretch at bottom",
+        "Pause 1s at top"
+      ],
+      "demoQuery": "single leg calf raise dumbbell",
+      "repResetSec": 1,
+      "sideSwitchSec": 8,
+      "setupSec": 45,
+      "restSec": 40,
+      "startPosition": "bottom",
+      "concentricWord": "RAISE",
+      "eccentricWord": "LOWER",
+      "startCue": "On one foot, heel dropped below the step"
+    },
+    {
+      "id": "ab-rollout",
+      "name": "Ab Roller Rollout",
+      "muscleGroup": "core",
+      "loadType": "bodyweight",
+      "isUnilateral": false,
+      "isIsolation": true,
+      "repLow": 8,
+      "repHigh": 15,
+      "tempo": [
+        3,
+        0,
+        2,
+        0
+      ],
+      "formCues": [
+        "Ribs down, no sag",
+        "Roll only as far as you control"
+      ],
+      "demoQuery": "ab wheel rollout form",
+      "repResetSec": 3,
+      "setupSec": 45,
+      "restSec": 45,
+      "alternatives": [
+        "reverse-crunch"
+      ],
+      "startPosition": "top",
+      "concentricWord": "PULL IN",
+      "eccentricWord": "ROLL OUT",
+      "startCue": "Kneeling upright, wheel under your shoulders"
+    },
+    {
+      "id": "db-hammer-curl",
+      "name": "Hammer Curl",
+      "muscleGroup": "biceps",
+      "loadType": "dumbbell",
+      "isUnilateral": true,
+      "isIsolation": true,
+      "repLow": 10,
+      "repHigh": 15,
+      "tempo": [
+        4,
+        0,
+        2,
+        0
+      ],
+      "formCues": [
+        "Neutral grip",
+        "No swing"
+      ],
+      "demoQuery": "hammer curl form",
+      "repResetSec": 1,
+      "sideSwitchSec": 6,
+      "setupSec": 30,
+      "restSec": 40,
+      "startPosition": "bottom",
+      "concentricWord": "CURL",
+      "eccentricWord": "LOWER",
+      "startCue": "Standing tall, arm straight, neutral grip"
+    },
+    {
+      "id": "db-skull-crusher",
+      "name": "DB Skull Crusher",
+      "muscleGroup": "triceps",
+      "loadType": "dumbbell",
+      "isUnilateral": false,
+      "isIsolation": true,
+      "repLow": 10,
+      "repHigh": 15,
+      "tempo": [
+        4,
+        0,
+        2,
+        0
+      ],
+      "formCues": [
+        "Elbows fixed",
+        "Lower to forehead"
+      ],
+      "demoQuery": "dumbbell skull crusher form",
+      "repResetSec": 1,
+      "setupSec": 45,
+      "restSec": 40,
+      "startPosition": "top",
+      "concentricWord": "EXTEND",
+      "eccentricWord": "LOWER",
+      "startCue": "Lying down, dumbbells pressed up, arms straight"
+    },
+    {
+      "id": "weighted-crunch",
+      "name": "Weighted Crunch",
+      "muscleGroup": "core",
+      "loadType": "dumbbell",
+      "isUnilateral": false,
+      "isIsolation": true,
+      "repLow": 12,
+      "repHigh": 20,
+      "tempo": [
+        3,
+        0,
+        2,
+        0
+      ],
+      "formCues": [
+        "DB on chest",
+        "Curl ribs to hips"
+      ],
+      "demoQuery": "weighted crunch form",
+      "repResetSec": 1,
+      "setupSec": 30,
+      "restSec": 40,
+      "startPosition": "bottom",
+      "concentricWord": "CRUNCH",
+      "eccentricWord": "LOWER",
+      "startCue": "Lying back, weight on your chest"
+    },
+    {
+      "id": "db-overhead-press",
+      "name": "Seated DB Overhead Press",
+      "muscleGroup": "shoulders",
+      "loadType": "dumbbell",
+      "isUnilateral": false,
+      "isIsolation": false,
+      "repLow": 8,
+      "repHigh": 12,
+      "tempo": [
+        4,
+        0,
+        2,
+        0
+      ],
+      "formCues": [
+        "Braced torso",
+        "Press without flaring"
+      ],
+      "demoQuery": "seated dumbbell overhead press form",
+      "repResetSec": 1,
+      "setupSec": 60,
+      "restSec": 75,
+      "startPosition": "bottom",
+      "concentricWord": "PRESS",
+      "eccentricWord": "LOWER",
+      "startCue": "Seated tall, dumbbells at shoulder height"
+    },
+    {
+      "id": "band-lat-pulldown",
+      "name": "Band Lat Pulldown",
+      "muscleGroup": "lats",
+      "loadType": "band",
+      "isUnilateral": false,
+      "isIsolation": false,
+      "repLow": 10,
+      "repHigh": 15,
+      "tempo": [
+        3,
+        0,
+        2,
+        0
+      ],
+      "formCues": [
+        "Anchor high on door",
+        "Drive elbows down, chest up"
+      ],
+      "demoQuery": "band lat pulldown door anchor",
+      "repResetSec": 1,
+      "setupSec": 60,
+      "restSec": 50,
+      "alternatives": [
+        "db-pullover"
+      ],
+      "startPosition": "top",
+      "concentricWord": "PULL",
+      "eccentricWord": "RELEASE",
+      "startCue": "Arms extended overhead, band taut"
+    },
+    {
+      "id": "banded-push-up",
+      "name": "Banded Push-Up",
+      "muscleGroup": "chest",
+      "loadType": "band",
+      "isUnilateral": false,
+      "isIsolation": false,
+      "repLow": 8,
+      "repHigh": 15,
+      "tempo": [
+        4,
+        0,
+        2,
+        0
+      ],
+      "formCues": [
+        "Band across upper back",
+        "Full range, ribs down"
+      ],
+      "demoQuery": "banded push up resistance form",
+      "repResetSec": 2,
+      "setupSec": 45,
+      "restSec": 50,
+      "alternatives": [
+        "db-incline-press"
+      ],
+      "startPosition": "top",
+      "concentricWord": "PRESS",
+      "eccentricWord": "LOWER",
+      "startCue": "Top of the push-up, arms straight, band across your back"
+    },
+    {
+      "id": "chest-supported-db-row",
+      "name": "Chest-Supported DB Row",
+      "muscleGroup": "back",
+      "loadType": "dumbbell",
+      "isUnilateral": false,
+      "isIsolation": false,
+      "repLow": 8,
+      "repHigh": 12,
+      "tempo": [
+        4,
+        0,
+        2,
+        0
+      ],
+      "formCues": [
+        "Chest on incline bench",
+        "Row to hips, squeeze"
+      ],
+      "demoQuery": "chest supported dumbbell row incline bench",
+      "repResetSec": 1,
+      "setupSec": 60,
+      "restSec": 60,
+      "startPosition": "bottom",
+      "concentricWord": "ROW",
+      "eccentricWord": "LOWER",
+      "startCue": "Chest on the incline pad, arms hanging straight down"
+    },
+    {
+      "id": "db-pullover",
+      "name": "DB Pullover",
+      "muscleGroup": "lats",
+      "loadType": "dumbbell",
+      "isUnilateral": false,
+      "isIsolation": false,
+      "repLow": 10,
+      "repHigh": 15,
+      "tempo": [
+        4,
+        1,
+        2,
+        0
+      ],
+      "formCues": [
+        "Deep stretch overhead, pause 1s",
+        "Pull with lats"
+      ],
+      "demoQuery": "dumbbell pullover form lats",
+      "repResetSec": 1,
+      "setupSec": 45,
+      "restSec": 50,
+      "alternatives": [
+        "band-lat-pulldown"
+      ],
+      "startPosition": "bottom",
+      "concentricWord": "PULL",
+      "eccentricWord": "LOWER",
+      "startCue": "Dumbbell behind your head, arms long"
+    },
+    {
+      "id": "slider-leg-curl",
+      "name": "Slider Leg Curl",
+      "muscleGroup": "hamstrings",
+      "loadType": "bodyweight",
+      "isUnilateral": false,
+      "isIsolation": true,
+      "repLow": 10,
+      "repHigh": 15,
+      "tempo": [
+        3,
+        0,
+        2,
+        0
+      ],
+      "formCues": [
+        "Hips up throughout",
+        "Slow the extension"
+      ],
+      "demoQuery": "slider hamstring curl form",
+      "repResetSec": 2,
+      "setupSec": 45,
+      "restSec": 50,
+      "alternatives": [
+        "band-leg-curl"
+      ],
+      "startPosition": "top",
+      "concentricWord": "CURL",
+      "eccentricWord": "EXTEND",
+      "startCue": "Hips up, legs straight, heels on the sliders"
+    },
+    {
+      "id": "band-leg-curl",
+      "name": "Band Leg Curl",
+      "muscleGroup": "hamstrings",
+      "loadType": "band",
+      "isUnilateral": true,
+      "isIsolation": true,
+      "repLow": 10,
+      "repHigh": 15,
+      "tempo": [
+        3,
+        0,
+        2,
+        0
+      ],
+      "formCues": [
+        "Anchor band low",
+        "Curl heel to glute"
+      ],
+      "demoQuery": "band leg curl lying form",
+      "repResetSec": 1,
+      "sideSwitchSec": 8,
+      "setupSec": 45,
+      "restSec": 40,
+      "alternatives": [
+        "slider-leg-curl"
+      ],
+      "startPosition": "bottom",
+      "concentricWord": "CURL",
+      "eccentricWord": "LOWER",
+      "startCue": "Lying face down, leg straight, band on your ankle"
+    },
+    {
+      "id": "db-hip-thrust",
+      "name": "DB Hip Thrust",
+      "muscleGroup": "glutes",
+      "loadType": "dumbbell",
+      "isUnilateral": false,
+      "isIsolation": false,
+      "repLow": 10,
+      "repHigh": 15,
+      "tempo": [
+        3,
+        0,
+        1,
+        1
+      ],
+      "formCues": [
+        "Upper back on bench",
+        "Full lockout, pause 1s"
+      ],
+      "demoQuery": "dumbbell hip thrust form",
+      "repResetSec": 2,
+      "setupSec": 60,
+      "restSec": 60,
+      "startPosition": "bottom",
+      "concentricWord": "THRUST",
+      "eccentricWord": "LOWER",
+      "startCue": "Upper back on the bench, hips down, weight on your hips"
+    },
+    {
+      "id": "db-step-up",
+      "name": "DB Step-Up",
+      "muscleGroup": "quads",
+      "loadType": "dumbbell",
+      "isUnilateral": true,
+      "isIsolation": false,
+      "repLow": 8,
+      "repHigh": 12,
+      "tempo": [
+        2,
+        0,
+        1,
+        0
+      ],
+      "formCues": [
+        "Bench height ~knee",
+        "Drive through top foot, no push-off"
+      ],
+      "demoQuery": "dumbbell step up form",
+      "repResetSec": 2,
+      "sideSwitchSec": 8,
+      "setupSec": 60,
+      "restSec": 60,
+      "alternatives": [
+        "bulgarian-split-squat"
+      ],
+      "startPosition": "bottom",
+      "concentricWord": "STEP UP",
+      "eccentricWord": "LOWER",
+      "startCue": "One foot on the bench, standing behind it"
+    },
+    {
+      "id": "standing-calf-raise",
+      "name": "Standing Calf Raise",
+      "muscleGroup": "calves",
+      "loadType": "dumbbell",
+      "isUnilateral": false,
+      "isIsolation": true,
+      "repLow": 12,
+      "repHigh": 20,
+      "tempo": [
+        3,
+        0,
+        1,
+        1
+      ],
+      "formCues": [
+        "Full stretch",
+        "Pause 1s at top"
+      ],
+      "demoQuery": "standing dumbbell calf raise form",
+      "repResetSec": 1,
+      "setupSec": 30,
+      "restSec": 40,
+      "startPosition": "bottom",
+      "concentricWord": "RAISE",
+      "eccentricWord": "LOWER",
+      "startCue": "Standing, heels dropped below the step"
+    },
+    {
+      "id": "reverse-crunch",
+      "name": "Reverse Crunch",
+      "muscleGroup": "core",
+      "loadType": "bodyweight",
+      "isUnilateral": false,
+      "isIsolation": true,
+      "repLow": 12,
+      "repHigh": 20,
+      "tempo": [
+        2,
+        0,
+        2,
+        0
+      ],
+      "formCues": [
+        "Curl pelvis up",
+        "No momentum"
+      ],
+      "demoQuery": "reverse crunch form",
+      "repResetSec": 1,
+      "setupSec": 30,
+      "restSec": 40,
+      "startPosition": "bottom",
+      "concentricWord": "CURL UP",
+      "eccentricWord": "LOWER",
+      "startCue": "Lying back, knees bent over your hips"
+    },
+    {
+      "id": "jump-rope-intervals",
+      "name": "Rope HIIT Intervals",
+      "muscleGroup": "conditioning",
+      "loadType": "bodyweight",
+      "isUnilateral": false,
+      "isIsolation": false,
+      "repLow": 0,
+      "repHigh": 0,
+      "tempo": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "isTimed": true,
+      "formCues": [
+        "30s hard / 15s rest",
+        "Fast singles; double-unders as they come"
+      ],
+      "demoQuery": "jump rope hiit intervals",
+      "repResetSec": 0,
+      "setupSec": 60,
+      "restSec": 15,
+      "startPosition": "bottom",
+      "concentricWord": "GO",
+      "eccentricWord": "REST",
+      "startCue": "Rope behind your heels, ready to skip"
+    },
+    {
+      "id": "db-carry",
+      "name": "Weighted Carry",
+      "muscleGroup": "core",
+      "loadType": "dumbbell",
+      "isUnilateral": false,
+      "isIsolation": false,
+      "repLow": 0,
+      "repHigh": 0,
+      "tempo": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "isTimed": true,
+      "formCues": [
+        "Tall & braced",
+        "40s per round"
+      ],
+      "demoQuery": "dumbbell farmer carry form",
+      "repResetSec": 0,
+      "setupSec": 45,
+      "restSec": 45,
+      "startPosition": "bottom",
+      "concentricWord": "CARRY",
+      "eccentricWord": "REST",
+      "startCue": "Dumbbells at your sides, standing tall"
+    },
+    {
+      "id": "side-plank",
+      "name": "Side Plank",
+      "muscleGroup": "core",
+      "loadType": "bodyweight",
+      "isUnilateral": true,
+      "isIsolation": true,
+      "repLow": 0,
+      "repHigh": 0,
+      "tempo": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "isTimed": true,
+      "formCues": [
+        "Straight line",
+        "Hips high"
+      ],
+      "demoQuery": "side plank form",
+      "repResetSec": 0,
+      "sideSwitchSec": 5,
+      "setupSec": 30,
+      "restSec": 30,
+      "startPosition": "bottom",
+      "concentricWord": "HOLD",
+      "eccentricWord": "REST",
+      "startCue": "On your forearm, hips high, body in a line"
+    },
+    {
+      "id": "band-pull-apart",
+      "name": "Band Pull-Apart",
+      "muscleGroup": "rear_delts",
+      "loadType": "band",
+      "isUnilateral": false,
+      "isIsolation": true,
+      "repLow": 15,
+      "repHigh": 20,
+      "tempo": [
+        2,
+        0,
+        2,
+        0
+      ],
+      "isWarmupMove": true,
+      "formCues": [
+        "Arms straight",
+        "Squeeze shoulder blades"
+      ],
+      "demoQuery": "band pull apart warm up",
+      "repResetSec": 0,
+      "setupSec": 20,
+      "restSec": 30,
+      "startPosition": "bottom",
+      "concentricWord": "PULL",
+      "eccentricWord": "RELEASE",
+      "startCue": "Arms straight out front, band taut"
+    }
+  ],
+  "warmup": {
+    "label": "Warm-up (~3–4 min, all lifting days)",
+    "steps": [
+      {
+        "name": "Easy rope skipping (optional, outdoors)",
+        "detail": "1–2 min relaxed to raise heart rate"
+      },
+      {
+        "name": "Arm circles + leg swings",
+        "detail": "30s each"
+      },
+      {
+        "exerciseId": "band-pull-apart",
+        "detail": "15 reps"
+      },
+      {
+        "name": "Bodyweight squats (slow)",
+        "detail": "10 reps"
+      },
+      {
+        "name": "Scap push-ups + cat-cow",
+        "detail": "10 each"
+      },
+      {
+        "name": "Ramp set",
+        "detail": "one light set of the first exercise"
+      }
+    ]
+  },
+  "weeklyTemplate": {
+    "days": [
+      {
+        "weekday": "monday",
+        "focusLabel": "Upper A — horizontal push/pull",
+        "isBonus": false,
+        "full": [
+          {
+            "exerciseId": "db-bench-press",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12,
+            "superset": "A"
+          },
+          {
+            "exerciseId": "one-arm-db-row",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12,
+            "superset": "A"
+          },
+          {
+            "exerciseId": "db-incline-press",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12,
+            "superset": "B"
+          },
+          {
+            "exerciseId": "band-face-pull",
+            "sets": 3,
+            "repLow": 12,
+            "repHigh": 20,
+            "superset": "B"
+          },
+          {
+            "exerciseId": "db-lateral-raise",
+            "sets": 3,
+            "repLow": 12,
+            "repHigh": 20
+          },
+          {
+            "exerciseId": "db-biceps-curl",
+            "sets": 3,
+            "repLow": 10,
+            "repHigh": 15,
+            "superset": "C"
+          },
+          {
+            "exerciseId": "db-overhead-triceps-ext",
+            "sets": 3,
+            "repLow": 10,
+            "repHigh": 15,
+            "superset": "C"
+          }
+        ],
+        "express": [
+          {
+            "exerciseId": "db-bench-press",
+            "sets": 2,
+            "repLow": 8,
+            "repHigh": 12,
+            "superset": "A"
+          },
+          {
+            "exerciseId": "one-arm-db-row",
+            "sets": 2,
+            "repLow": 8,
+            "repHigh": 12,
+            "superset": "A"
+          },
+          {
+            "exerciseId": "db-incline-press",
+            "sets": 2,
+            "repLow": 8,
+            "repHigh": 12,
+            "superset": "B"
+          },
+          {
+            "exerciseId": "db-lateral-raise",
+            "sets": 2,
+            "repLow": 12,
+            "repHigh": 20,
+            "superset": "B"
+          }
+        ]
+      },
+      {
+        "weekday": "tuesday",
+        "focusLabel": "Lower A — quad emphasis",
+        "isBonus": false,
+        "full": [
+          {
+            "exerciseId": "goblet-squat",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 15
+          },
+          {
+            "exerciseId": "bulgarian-split-squat",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+          },
+          {
+            "exerciseId": "db-rdl",
+            "sets": 3,
+            "repLow": 10,
+            "repHigh": 15
+          },
+          {
+            "exerciseId": "reverse-lunge",
+            "sets": 2,
+            "repLow": 10,
+            "repHigh": 12
+          },
+          {
+            "exerciseId": "single-leg-calf-raise",
+            "sets": 3,
+            "repLow": 12,
+            "repHigh": 20,
+            "superset": "C"
+          },
+          {
+            "exerciseId": "ab-rollout",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12,
+            "superset": "C"
+          }
+        ],
+        "express": [
+          {
+            "exerciseId": "bulgarian-split-squat",
+            "sets": 2,
+            "repLow": 8,
+            "repHigh": 12,
+            "superset": "A"
+          },
+          {
+            "exerciseId": "db-rdl",
+            "sets": 2,
+            "repLow": 10,
+            "repHigh": 15,
+            "superset": "A"
+          },
+          {
+            "exerciseId": "goblet-squat",
+            "sets": 2,
+            "repLow": 12,
+            "repHigh": 15
+          }
+        ]
+      },
+      {
+        "weekday": "wednesday",
+        "focusLabel": "Bonus — Arms & Core",
+        "isBonus": true,
+        "full": [
+          {
+            "exerciseId": "db-biceps-curl",
+            "sets": 3,
+            "repLow": 10,
+            "repHigh": 15,
+            "superset": "A"
+          },
+          {
+            "exerciseId": "db-overhead-triceps-ext",
+            "sets": 3,
+            "repLow": 10,
+            "repHigh": 15,
+            "superset": "A"
+          },
+          {
+            "exerciseId": "db-hammer-curl",
+            "sets": 3,
+            "repLow": 10,
+            "repHigh": 15,
+            "superset": "B"
+          },
+          {
+            "exerciseId": "db-skull-crusher",
+            "sets": 3,
+            "repLow": 10,
+            "repHigh": 15,
+            "superset": "B"
+          },
+          {
+            "exerciseId": "db-lateral-raise",
+            "sets": 3,
+            "repLow": 15,
+            "repHigh": 20
+          },
+          {
+            "exerciseId": "ab-rollout",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12,
+            "superset": "C"
+          },
+          {
+            "exerciseId": "weighted-crunch",
+            "sets": 3,
+            "repLow": 12,
+            "repHigh": 20,
+            "superset": "C"
+          }
+        ],
+        "express": [
+          {
+            "exerciseId": "db-biceps-curl",
+            "sets": 2,
+            "repLow": 10,
+            "repHigh": 15,
+            "superset": "A"
+          },
+          {
+            "exerciseId": "db-overhead-triceps-ext",
+            "sets": 2,
+            "repLow": 10,
+            "repHigh": 15,
+            "superset": "A"
+          }
+        ]
+      },
+      {
+        "weekday": "thursday",
+        "focusLabel": "Upper B — vertical push/pull",
+        "isBonus": false,
+        "full": [
+          {
+            "exerciseId": "db-overhead-press",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12,
+            "superset": "A"
+          },
+          {
+            "exerciseId": "band-lat-pulldown",
+            "sets": 3,
+            "repLow": 10,
+            "repHigh": 15,
+            "superset": "A"
+          },
+          {
+            "exerciseId": "banded-push-up",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 15,
+            "superset": "B"
+          },
+          {
+            "exerciseId": "chest-supported-db-row",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12,
+            "superset": "B"
+          },
+          {
+            "exerciseId": "db-lateral-raise",
+            "sets": 3,
+            "repLow": 12,
+            "repHigh": 20
+          },
+          {
+            "exerciseId": "db-hammer-curl",
+            "sets": 3,
+            "repLow": 10,
+            "repHigh": 15,
+            "superset": "C"
+          },
+          {
+            "exerciseId": "db-skull-crusher",
+            "sets": 3,
+            "repLow": 10,
+            "repHigh": 15,
+            "superset": "C"
+          }
+        ],
+        "express": [
+          {
+            "exerciseId": "db-overhead-press",
+            "sets": 2,
+            "repLow": 8,
+            "repHigh": 12,
+            "superset": "A"
+          },
+          {
+            "exerciseId": "band-lat-pulldown",
+            "sets": 2,
+            "repLow": 10,
+            "repHigh": 15,
+            "superset": "A"
+          },
+          {
+            "exerciseId": "chest-supported-db-row",
+            "sets": 2,
+            "repLow": 8,
+            "repHigh": 12,
+            "superset": "B"
+          },
+          {
+            "exerciseId": "db-lateral-raise",
+            "sets": 2,
+            "repLow": 12,
+            "repHigh": 20,
+            "superset": "B"
+          }
+        ]
+      },
+      {
+        "weekday": "friday",
+        "focusLabel": "Lower B — posterior/hamstring",
+        "isBonus": false,
+        "full": [
+          {
+            "exerciseId": "db-rdl",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+          },
+          {
+            "exerciseId": "slider-leg-curl",
+            "sets": 3,
+            "repLow": 10,
+            "repHigh": 15
+          },
+          {
+            "exerciseId": "db-hip-thrust",
+            "sets": 3,
+            "repLow": 10,
+            "repHigh": 15
+          },
+          {
+            "exerciseId": "bulgarian-split-squat",
+            "sets": 3,
+            "repLow": 8,
+            "repHigh": 12
+          },
+          {
+            "exerciseId": "standing-calf-raise",
+            "sets": 3,
+            "repLow": 12,
+            "repHigh": 20,
+            "superset": "C"
+          },
+          {
+            "exerciseId": "reverse-crunch",
+            "sets": 3,
+            "repLow": 12,
+            "repHigh": 20,
+            "superset": "C"
+          }
+        ],
+        "express": [
+          {
+            "exerciseId": "db-rdl",
+            "sets": 2,
+            "repLow": 8,
+            "repHigh": 12,
+            "superset": "A"
+          },
+          {
+            "exerciseId": "db-hip-thrust",
+            "sets": 2,
+            "repLow": 10,
+            "repHigh": 15,
+            "superset": "A"
+          },
+          {
+            "exerciseId": "slider-leg-curl",
+            "sets": 2,
+            "repLow": 12,
+            "repHigh": 15
+          }
+        ]
+      },
+      {
+        "weekday": "saturday",
+        "focusLabel": "Bonus — Conditioning & Core",
+        "isBonus": true,
+        "full": [
+          {
+            "exerciseId": "jump-rope-intervals",
+            "rounds": 9,
+            "workSec": 30,
+            "restSec": 15
+          },
+          {
+            "exerciseId": "db-carry",
+            "sets": 3,
+            "workSec": 40
+          },
+          {
+            "exerciseId": "ab-rollout",
+            "sets": 3,
+            "superset": "C"
+          },
+          {
+            "exerciseId": "weighted-crunch",
+            "sets": 3,
+            "superset": "C"
+          },
+          {
+            "exerciseId": "side-plank",
+            "sets": 3,
+            "workSec": 30,
+            "superset": "C"
+          }
+        ],
+        "express": [
+          {
+            "exerciseId": "jump-rope-intervals",
+            "rounds": 7,
+            "workSec": 30,
+            "restSec": 15
+          },
+          {
+            "exerciseId": "ab-rollout",
+            "sets": 1,
+            "superset": "C"
+          },
+          {
+            "exerciseId": "side-plank",
+            "sets": 1,
+            "workSec": 30,
+            "superset": "C"
+          }
+        ]
+      },
+      {
+        "weekday": "sunday",
+        "focusLabel": "Rest",
+        "isBonus": false,
+        "full": [],
+        "express": []
+      }
+    ]
+  }
+}
